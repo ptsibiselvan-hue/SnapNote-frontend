@@ -1,3 +1,6 @@
+// 🔥 LIVE BACKEND URL
+const API = "https://snapnote-backend-xagx.onrender.com/api/notes";
+
 // =====================================
 // LOGIN CHECK
 // =====================================
@@ -8,11 +11,6 @@ const username = localStorage.getItem("username");
 if (!token || !userId) {
     window.location.href = "index.html";
 }
-
-// =====================================
-// API URL
-// =====================================
-const API = "http://localhost:8080/api/notes";
 
 // =====================================
 // SELECT ELEMENTS
@@ -28,10 +26,12 @@ const taskDescriptionInput = document.getElementById("task-description-input");
 const taskForm = document.getElementById("task-form");
 
 // =====================================
-// SHOW USERNAME ON PAGE (Optional)
+// SHOW USERNAME
 // =====================================
-document.querySelector(".header h1").innerText =
-    `Welcome ${username} 📌`;
+if (username) {
+    document.querySelector(".header h1").innerText =
+        `Welcome ${username} 📌`;
+}
 
 // =====================================
 // SHOW POPUP
@@ -56,7 +56,6 @@ deletetask.addEventListener("click", () => {
 async function loadTasks() {
     try {
         const response = await fetch(`${API}/user/${userId}`);
-
         const tasks = await response.json();
 
         container.innerHTML = "";
@@ -93,7 +92,7 @@ function createTaskElement(task) {
 }
 
 // =====================================
-// ADD TASK (USER BASED)
+// ADD TASK
 // =====================================
 taskForm.addEventListener("submit", async (event) => {
 
@@ -130,7 +129,6 @@ taskForm.addEventListener("submit", async (event) => {
 // DELETE TASK
 // =====================================
 async function deleteTask(id) {
-
     try {
         await fetch(`${API}/${id}`, {
             method: "DELETE"
@@ -144,7 +142,7 @@ async function deleteTask(id) {
 }
 
 // =====================================
-// LOGOUT FUNCTION
+// LOGOUT
 // =====================================
 function logout() {
     localStorage.clear();
@@ -152,6 +150,6 @@ function logout() {
 }
 
 // =====================================
-// LOAD ON PAGE OPEN
+// LOAD TASKS ON PAGE OPEN
 // =====================================
 loadTasks();

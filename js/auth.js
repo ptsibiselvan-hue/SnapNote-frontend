@@ -1,6 +1,7 @@
 console.log("auth.js loaded");
 
-const API = "http://localhost:8080/api/auth";
+// 🔥 LIVE BACKEND URL
+const API = "https://snapnote-backend-xagx.onrender.com/api/auth";
 
 /* ================= REGISTER ================= */
 
@@ -10,20 +11,15 @@ if (registerForm) {
     registerForm.addEventListener("submit", async function (e) {
         e.preventDefault();
 
-        const nameInput = document.getElementById("name");
-        const emailInput = document.getElementById("email");
-        const passwordInput = document.getElementById("password");
-        const confirmPasswordInput = document.getElementById("confirmPassword");
+        const name = document.getElementById("name")?.value;
+        const email = document.getElementById("email")?.value;
+        const password = document.getElementById("password")?.value;
+        const confirmPassword = document.getElementById("confirmPassword")?.value;
 
-        if (!nameInput || !emailInput || !passwordInput || !confirmPasswordInput) {
-            console.error("Register fields not found");
+        if (!name || !email || !password || !confirmPassword) {
+            alert("All fields are required");
             return;
         }
-
-        const name = nameInput.value;
-        const email = emailInput.value;
-        const password = passwordInput.value;
-        const confirmPassword = confirmPasswordInput.value;
 
         if (password !== confirmPassword) {
             alert("Password mismatch");
@@ -37,9 +33,9 @@ if (registerForm) {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    name: name,
-                    email: email,
-                    password: password
+                    name,
+                    email,
+                    password
                 })
             });
 
@@ -52,10 +48,11 @@ if (registerForm) {
 
         } catch (err) {
             console.error(err);
-            alert("Cannot connect to backend");
+            alert("Cannot connect to server");
         }
     });
 }
+
 
 /* ================= LOGIN ================= */
 
@@ -65,16 +62,13 @@ if (loginForm) {
     loginForm.addEventListener("submit", async function (e) {
         e.preventDefault();
 
-        const emailInput = document.getElementById("email");
-        const passwordInput = document.getElementById("password");
+        const email = document.getElementById("email")?.value;
+        const password = document.getElementById("password")?.value;
 
-        if (!emailInput || !passwordInput) {
-            console.error("Login fields not found");
+        if (!email || !password) {
+            alert("Enter email and password");
             return;
         }
-
-        const email = emailInput.value;
-        const password = passwordInput.value;
 
         try {
             const res = await fetch(`${API}/login`, {
@@ -83,8 +77,8 @@ if (loginForm) {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    email: email,
-                    password: password
+                    email,
+                    password
                 })
             });
 
@@ -95,6 +89,7 @@ if (loginForm) {
 
             const data = await res.json();
 
+            // Store login info
             localStorage.setItem("token", data.token);
             localStorage.setItem("userId", data.userId);
             localStorage.setItem("username", data.username);
@@ -103,7 +98,7 @@ if (loginForm) {
 
         } catch (err) {
             console.error(err);
-            alert("Cannot connect to backend");
+            alert("Cannot connect to server");
         }
     });
 }
