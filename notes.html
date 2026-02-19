@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📌 SnapNote</title>
+
+  <link rel="stylesheet" href="css/SnapNote.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <div class="header">
+
+    <div class="header-top">
+      <div id="logo">
+        <img src="img/logo.svg" alt="">
+        <p>SnapNote</p>
+      </div>
+
+      <!-- LOGOUT BUTTON -->
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <h1 id="welcome-text">Welcome to SnapNote 📌</h1>
+    <p>Your quick and easy note-taking app!</p>
+
+  </div>
+
+  <!-- ================= TASK CONTAINER ================= -->
+  <div class="taskcontainer"></div>
+
+  <!-- ================= OVERLAY ================= -->
+  <div class="overlay"></div>
+
+  <!-- ================= POPUP ================= -->
+  <div class="popup">
+    <h1>📝 Add Task</h1>
+
+    <form id="task-form">
+      <input type="text" placeholder="Enter the Task" id="task-name-input" required>
+      <input type="date" id="task-date-input" required>
+      <textarea id="task-description-input" placeholder="Short Description" required></textarea>
+
+      <button type="submit" id="add-task">Add</button>
+      <button type="button" id="delete-task">Cancel</button>
+    </form>
+  </div>
+
+  <!-- ================= ADD BUTTON ================= -->
+  <button id="add-new-task"> + </button>
+
+  <script src="js/notes.js"></script>
+
+</body>
+</html>

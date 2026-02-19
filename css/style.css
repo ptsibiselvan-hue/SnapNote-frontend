@@ -1,0 +1,99 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* ================= BODY BACKGROUND ================= */
+
+body{
+    background-color:#0f807c;   /* teal background */
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ================= WHITE CARD ================= */
+
+.auth-container{
+    background-color:#ffffff;
+    width:380px;
+    padding:40px 35px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+/* ================= HEADINGS ================= */
+
+.auth-container h2{
+    color:#0f807c;
+    margin-bottom:25px;
+    font-size:24px;
+    font-weight:600;
+}
+
+/* ================= INPUT FIELDS ================= */
+
+.auth-container input{
+    width:100%;
+    padding:12px 15px;
+    margin-bottom:18px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:14px;
+    transition:0.3s ease;
+}
+
+.auth-container input:focus{
+    outline:none;
+    border-color:#0f807c;
+    box-shadow:0 0 5px rgba(15,128,124,0.4);
+}
+
+/* ================= BUTTON ================= */
+
+.auth-container button{
+    width:100%;
+    padding:12px;
+    background-color:#0f807c;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s ease;
+    margin-top:5px;
+}
+
+.auth-container button:hover{
+    background-color:#ff6f61;
+}
+
+/* ================= SWITCH TEXT ================= */
+
+.switch{
+    margin-top:18px;
+    font-size:14px;
+}
+
+.switch a{
+    color:#0f807c;
+    font-weight:600;
+    text-decoration:none;
+}
+
+.switch a:hover{
+    text-decoration:underline;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:480px){
+    .auth-container{
+        width:90%;
+        padding:30px 20px;
+    }
+}
